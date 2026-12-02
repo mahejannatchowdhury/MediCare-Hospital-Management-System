@@ -1,15 +1,66 @@
-
+import javax.swing.*;
+import java.awt.*;
 
 public class SmartExpenseTracker {
     public static void main(String[] args) {
 
-        System.out.println("Welcome to Smart Expense & Budget Tracker!");
+        JFrame frame = new JFrame("Smart Expense & Budget Tracker");
 
-        Expense e1 = new Expense("Lunch", 150, "Food", "02-12-2026");
-        e1.displayExpense();
+        frame.setSize(800, 600);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLayout(null);
+        frame.setLocationRelativeTo(null);
+        JLabel heading = new JLabel("Smart Expense & Budget Tracker");
 
-        Budget b1 = new Budget(10000);
-        b1.displayBudget();
+        heading.setBounds(180, 30, 450, 40);
+        heading.setFont(new Font("Arial", Font.BOLD, 24));
+        heading.setForeground(new Color(40, 60, 100));
+
+        frame.add(heading);
+        JLabel budgetLabel = new JLabel("Monthly Budget:");
+        budgetLabel.setBounds(100, 120, 200, 30);
+        budgetLabel.setFont(new Font("Arial", Font.BOLD, 16));
+        frame.add(budgetLabel);
+        JTextField budgetField = new JTextField();
+        budgetField.setBounds(270, 120, 200, 30);
+        frame.add(budgetField);
+        JLabel expenseLabel = new JLabel("Expense Name:");
+        expenseLabel.setBounds(100, 180, 150, 30);
+        expenseLabel.setFont(new Font("Arial", Font.BOLD, 16));
+        frame.add(expenseLabel);
+
+        JTextField expenseField = new JTextField();
+        expenseField.setBounds(270, 180, 200, 30);
+        frame.add(expenseField);
+        JLabel amountLabel = new JLabel("Amount:");
+        amountLabel.setBounds(100, 240, 150, 30);
+        amountLabel.setFont(new Font("Arial", Font.BOLD, 16));
+        frame.add(amountLabel);
+
+        JTextField amountField = new JTextField();
+        amountField.setBounds(270, 240, 200, 30);
+        frame.add(amountField);
+        JLabel categoryLabel = new JLabel("Category:");
+        categoryLabel.setBounds(100, 300, 150, 30);
+        categoryLabel.setFont(new Font("Arial", Font.BOLD, 16));
+        frame.add(categoryLabel);
+
+        JTextField categoryField = new JTextField();
+        categoryField.setBounds(270, 300, 200, 30);
+        frame.add(categoryField);
+        JLabel dateLabel = new JLabel("Date:");
+        dateLabel.setBounds(100, 360, 150, 30);
+        dateLabel.setFont(new Font("Arial", Font.BOLD, 16));
+        frame.add(dateLabel);
+
+        JTextField dateField = new JTextField();
+        dateField.setBounds(270, 360, 200, 30);
+        frame.add(dateField);
+        JButton addButton = new JButton("Add Expense");
+        addButton.setBounds(270, 420, 200, 40);
+        addButton.setFont(new Font("Arial", Font.BOLD, 16));
+        frame.add(addButton);
+        frame.setVisible(true);
     }
 }
 
