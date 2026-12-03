@@ -1,7 +1,8 @@
 import javax.swing.*;
 import java.awt.*;
-
+import java.util.ArrayList;
 public class SmartExpenseTracker {
+    static ArrayList<Expense> expenses = new ArrayList<>();
     public static void main(String[] args) {
 
         JFrame frame = new JFrame("Smart Expense & Budget Tracker");
@@ -60,6 +61,32 @@ public class SmartExpenseTracker {
         addButton.setBounds(270, 420, 200, 40);
         addButton.setFont(new Font("Arial", Font.BOLD, 16));
         frame.add(addButton);
+        addButton.addActionListener(e -> {
+            String name = expenseField.getText();
+            String amountText = amountField.getText();
+            String category = categoryField.getText();
+            String date = dateField.getText();
+            if (name.isEmpty() || amountText.isEmpty() || category.isEmpty() || date.isEmpty()) {
+                JOptionPane.showMessageDialog(frame, "Please fill in all fields.");
+                return;
+            }
+
+            try {
+                double amount = Double.parseDouble(amountText);
+                Expense expense = new Expense(name, amount, category, date);
+                expenses.add(expense);
+                JOptionPane.showMessageDialog(frame, "Expense added successfully!");
+                expenseField.setText("");
+                amountField.setText("");
+                categoryField.setText("");
+                dateField.setText("");
+            }
+            catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(frame, "Please enter a valid amount.");
+            }
+
+        });
+
         frame.setVisible(true);
     }
 }
