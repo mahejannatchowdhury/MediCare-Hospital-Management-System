@@ -1,8 +1,13 @@
+
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
+
 public class SmartExpenseTracker {
+
     static ArrayList<Expense> expenses = new ArrayList<>();
+    static double totalExpense = 0;
+
     public static void main(String[] args) {
 
         JFrame frame = new JFrame("Smart Expense & Budget Tracker");
@@ -11,20 +16,27 @@ public class SmartExpenseTracker {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(null);
         frame.setLocationRelativeTo(null);
-        JLabel heading = new JLabel("Smart Expense & Budget Tracker");
 
+        JLabel heading = new JLabel("Smart Expense & Budget Tracker");
         heading.setBounds(180, 30, 450, 40);
         heading.setFont(new Font("Arial", Font.BOLD, 24));
         heading.setForeground(new Color(40, 60, 100));
-
         frame.add(heading);
+
+        JLabel totalLabel = new JLabel("Total Expense: 0.0 Tk");
+        totalLabel.setBounds(270, 480, 300, 30);
+        totalLabel.setFont(new Font("Arial", Font.BOLD, 18));
+        frame.add(totalLabel);
+
         JLabel budgetLabel = new JLabel("Monthly Budget:");
         budgetLabel.setBounds(100, 120, 200, 30);
         budgetLabel.setFont(new Font("Arial", Font.BOLD, 16));
         frame.add(budgetLabel);
+
         JTextField budgetField = new JTextField();
         budgetField.setBounds(270, 120, 200, 30);
         frame.add(budgetField);
+
         JLabel expenseLabel = new JLabel("Expense Name:");
         expenseLabel.setBounds(100, 180, 150, 30);
         expenseLabel.setFont(new Font("Arial", Font.BOLD, 16));
@@ -33,6 +45,7 @@ public class SmartExpenseTracker {
         JTextField expenseField = new JTextField();
         expenseField.setBounds(270, 180, 200, 30);
         frame.add(expenseField);
+
         JLabel amountLabel = new JLabel("Amount:");
         amountLabel.setBounds(100, 240, 150, 30);
         amountLabel.setFont(new Font("Arial", Font.BOLD, 16));
@@ -41,6 +54,7 @@ public class SmartExpenseTracker {
         JTextField amountField = new JTextField();
         amountField.setBounds(270, 240, 200, 30);
         frame.add(amountField);
+
         JLabel categoryLabel = new JLabel("Category:");
         categoryLabel.setBounds(100, 300, 150, 30);
         categoryLabel.setFont(new Font("Arial", Font.BOLD, 16));
@@ -49,6 +63,7 @@ public class SmartExpenseTracker {
         JTextField categoryField = new JTextField();
         categoryField.setBounds(270, 300, 200, 30);
         frame.add(categoryField);
+
         JLabel dateLabel = new JLabel("Date:");
         dateLabel.setBounds(100, 360, 150, 30);
         dateLabel.setFont(new Font("Arial", Font.BOLD, 16));
@@ -57,34 +72,56 @@ public class SmartExpenseTracker {
         JTextField dateField = new JTextField();
         dateField.setBounds(270, 360, 200, 30);
         frame.add(dateField);
+
         JButton addButton = new JButton("Add Expense");
         addButton.setBounds(270, 420, 200, 40);
         addButton.setFont(new Font("Arial", Font.BOLD, 16));
         frame.add(addButton);
+
         addButton.addActionListener(e -> {
+
             String name = expenseField.getText();
             String amountText = amountField.getText();
             String category = categoryField.getText();
             String date = dateField.getText();
-            if (name.isEmpty() || amountText.isEmpty() || category.isEmpty() || date.isEmpty()) {
+
+            if (name.isEmpty() || amountText.isEmpty()
+                    || category.isEmpty() || date.isEmpty()) {
+
                 JOptionPane.showMessageDialog(frame, "Please fill in all fields.");
                 return;
             }
 
             try {
+
                 double amount = Double.parseDouble(amountText);
+
+                if (amount <= 0) {
+                    JOptionPane.showMessageDialog(frame,
+                            "Amount must be greater than 0.");
+                    return;
+                }
+
                 Expense expense = new Expense(name, amount, category, date);
                 expenses.add(expense);
-                JOptionPane.showMessageDialog(frame, "Expense added successfully!");
+
+                totalExpense += amount;
+
+                totalLabel.setText("Total Expense: " + totalExpense + " Tk");
+
+                JOptionPane.showMessageDialog(frame,
+                        "Expense added successfully!");
+
                 expenseField.setText("");
                 amountField.setText("");
                 categoryField.setText("");
                 dateField.setText("");
-            }
-            catch (NumberFormatException ex) {
-                JOptionPane.showMessageDialog(frame, "Please enter a valid amount.");
-            }
 
+            } catch (NumberFormatException ex) {
+
+                JOptionPane.showMessageDialog(frame,
+                        "Please enter a valid amount.");
+            }
         });
 
         frame.setVisible(true);
@@ -92,16 +129,19 @@ public class SmartExpenseTracker {
 }
 
 class Expense {
+
     private String name;
     private double amount;
     private String category;
     private String date;
+
     public Expense(String name, double amount, String category, String date) {
         this.name = name;
         this.amount = amount;
         this.category = category;
         this.date = date;
     }
+
     public String getName() {
         return name;
     }
@@ -117,6 +157,7 @@ class Expense {
     public String getDate() {
         return date;
     }
+
     public void setName(String name) {
         this.name = name;
     }
@@ -132,19 +173,23 @@ class Expense {
     public void setDate(String date) {
         this.date = date;
     }
+
     public void displayExpense() {
         System.out.println("Expense: " + name);
         System.out.println("Amount: " + amount);
         System.out.println("Category: " + category);
         System.out.println("Date: " + date);
     }
-
 }
+
 class Budget {
+
     private double monthlyBudget;
+
     public Budget(double monthlyBudget) {
         this.monthlyBudget = monthlyBudget;
     }
+
     public double getMonthlyBudget() {
         return monthlyBudget;
     }
@@ -152,6 +197,7 @@ class Budget {
     public void setMonthlyBudget(double monthlyBudget) {
         this.monthlyBudget = monthlyBudget;
     }
+
     public void displayBudget() {
         System.out.println("Monthly Budget: " + monthlyBudget);
     }
