@@ -15,21 +15,26 @@ public class SmartExpenseTracker {
         frame.setSize(800, 600);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(null);
+        frame.getContentPane().setBackground(new Color(240, 244, 250));
         frame.setLocationRelativeTo(null);
 
         JLabel heading = new JLabel("Smart Expense & Budget Tracker");
-        heading.setBounds(180, 30, 450, 40);
-        heading.setFont(new Font("Arial", Font.BOLD, 24));
-        heading.setForeground(new Color(40, 60, 100));
+        heading.setBounds(150, 30, 500, 50);
+        heading.setFont(new Font("Arial", Font.BOLD, 28));
+        heading.setForeground(new Color(25, 45, 85));
+        heading.setHorizontalAlignment(JLabel.CENTER);
         frame.add(heading);
-
         JLabel totalLabel = new JLabel("Total Expense: 0.0 Tk");
-        totalLabel.setBounds(270, 480, 300, 30);
+        totalLabel.setBounds(180, 475, 450, 35);
         totalLabel.setFont(new Font("Arial", Font.BOLD, 18));
+        totalLabel.setForeground(new Color(25, 45, 85));
+        totalLabel.setHorizontalAlignment(JLabel.CENTER);
         frame.add(totalLabel);
         JLabel remainingLabel = new JLabel("Remaining Budget: 0.0 Tk");
-        remainingLabel.setBounds(270, 515, 350, 30);
+        remainingLabel.setBounds(180, 515, 450, 35);
         remainingLabel.setFont(new Font("Arial", Font.BOLD, 18));
+        remainingLabel.setForeground(new Color(20, 130, 90));
+        remainingLabel.setHorizontalAlignment(JLabel.CENTER);
         frame.add(remainingLabel);
 
         JLabel budgetLabel = new JLabel("Monthly Budget:");
@@ -40,6 +45,8 @@ public class SmartExpenseTracker {
         JTextField budgetField = new JTextField();
         budgetField.setBounds(270, 120, 200, 30);
         frame.add(budgetField);
+        budgetField.setFont(new Font("Arial", Font.PLAIN, 15));
+        budgetField.setBorder(BorderFactory.createLineBorder(new Color(180, 190, 210)));
 
         JLabel expenseLabel = new JLabel("Expense Name:");
         expenseLabel.setBounds(100, 180, 150, 30);
@@ -49,6 +56,8 @@ public class SmartExpenseTracker {
         JTextField expenseField = new JTextField();
         expenseField.setBounds(270, 180, 200, 30);
         frame.add(expenseField);
+        expenseField.setFont(new Font("Arial", Font.PLAIN, 15));
+        expenseField.setBorder(BorderFactory.createLineBorder(new Color(180, 190, 210)));
 
         JLabel amountLabel = new JLabel("Amount:");
         amountLabel.setBounds(100, 240, 150, 30);
@@ -58,6 +67,8 @@ public class SmartExpenseTracker {
         JTextField amountField = new JTextField();
         amountField.setBounds(270, 240, 200, 30);
         frame.add(amountField);
+        amountField.setFont(new Font("Arial", Font.PLAIN, 15));
+        amountField.setBorder(BorderFactory.createLineBorder(new Color(180, 190, 210)));
 
         JLabel categoryLabel = new JLabel("Category:");
         categoryLabel.setBounds(100, 300, 150, 30);
@@ -67,6 +78,8 @@ public class SmartExpenseTracker {
         JTextField categoryField = new JTextField();
         categoryField.setBounds(270, 300, 200, 30);
         frame.add(categoryField);
+        categoryField.setFont(new Font("Arial", Font.PLAIN, 15));
+        categoryField.setBorder(BorderFactory.createLineBorder(new Color(180, 190, 210)));
 
         JLabel dateLabel = new JLabel("Date:");
         dateLabel.setBounds(100, 360, 150, 30);
@@ -76,10 +89,16 @@ public class SmartExpenseTracker {
         JTextField dateField = new JTextField();
         dateField.setBounds(270, 360, 200, 30);
         frame.add(dateField);
+        dateField.setFont(new Font("Arial", Font.PLAIN, 15));
+        dateField.setBorder(BorderFactory.createLineBorder(new Color(180, 190, 210)));
 
         JButton addButton = new JButton("Add Expense");
-        addButton.setBounds(270, 420, 200, 40);
+        addButton.setBounds(270, 420, 200, 45);
         addButton.setFont(new Font("Arial", Font.BOLD, 16));
+        addButton.setBackground(new Color(40, 90, 160));
+        addButton.setForeground(Color.WHITE);
+        addButton.setFocusPainted(false);
+        addButton.setBorder(BorderFactory.createEmptyBorder());
         frame.add(addButton);
 
         addButton.addActionListener(e -> {
