@@ -93,7 +93,7 @@ public class SmartExpenseTracker {
         dateField.setBorder(BorderFactory.createLineBorder(new Color(180, 190, 210)));
 
         JButton addButton = new JButton("Add Expense");
-        addButton.setBounds(270, 420, 200, 45);
+        addButton.setBounds(270, 421, 200, 45);
         addButton.setFont(new Font("Arial", Font.BOLD, 16));
         addButton.setBackground(new Color(40, 90, 160));
         addButton.setForeground(Color.WHITE);
