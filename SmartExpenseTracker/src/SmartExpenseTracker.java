@@ -27,6 +27,10 @@ public class SmartExpenseTracker {
         totalLabel.setBounds(270, 480, 300, 30);
         totalLabel.setFont(new Font("Arial", Font.BOLD, 18));
         frame.add(totalLabel);
+        JLabel remainingLabel = new JLabel("Remaining Budget: 0.0 Tk");
+        remainingLabel.setBounds(270, 515, 350, 30);
+        remainingLabel.setFont(new Font("Arial", Font.BOLD, 18));
+        frame.add(remainingLabel);
 
         JLabel budgetLabel = new JLabel("Monthly Budget:");
         budgetLabel.setBounds(100, 120, 200, 30);
@@ -84,9 +88,11 @@ public class SmartExpenseTracker {
             String amountText = amountField.getText();
             String category = categoryField.getText();
             String date = dateField.getText();
+            String budgetText = budgetField.getText();
 
             if (name.isEmpty() || amountText.isEmpty()
-                    || category.isEmpty() || date.isEmpty()) {
+                    || category.isEmpty() || date.isEmpty()
+                    || budgetText.isEmpty()) {
 
                 JOptionPane.showMessageDialog(frame, "Please fill in all fields.");
                 return;
@@ -95,6 +101,7 @@ public class SmartExpenseTracker {
             try {
 
                 double amount = Double.parseDouble(amountText);
+                double budget = Double.parseDouble(budgetText);
 
                 if (amount <= 0) {
                     JOptionPane.showMessageDialog(frame,
@@ -108,9 +115,17 @@ public class SmartExpenseTracker {
                 totalExpense += amount;
 
                 totalLabel.setText("Total Expense: " + totalExpense + " Tk");
+                double remainingBudget = budget - totalExpense;
 
-                JOptionPane.showMessageDialog(frame,
-                        "Expense added successfully!");
+                remainingLabel.setText("Remaining Budget: " + remainingBudget + " Tk");
+
+                if (remainingBudget < 0) {
+                    JOptionPane.showMessageDialog(frame,
+                            "Warning! You have exceeded your monthly budget.");
+                } else {
+                    JOptionPane.showMessageDialog(frame,
+                            "Expense added successfully!");
+                }
 
                 expenseField.setText("");
                 amountField.setText("");
