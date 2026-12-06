@@ -7,10 +7,147 @@ public class SmartExpenseTracker {
 
     static ArrayList<Expense> expenses = new ArrayList<>();
     static double totalExpense = 0;
+    static ArrayList<Patient> patients = new ArrayList<>();
 
     public static void main(String[] args) {
 
-        JFrame frame = new JFrame("Smart Expense & Budget Tracker");
+        JFrame frame = new JFrame("MediCare - Hospital Management System");
+
+        JButton patientButton = new JButton("Patient Registration");
+
+        patientButton.setBounds(270, 80, 200, 35);
+        patientButton.setFont(new Font("Arial", Font.BOLD, 15));
+        patientButton.setBackground(new Color(20, 130, 90));
+        patientButton.setForeground(Color.WHITE);
+        patientButton.setFocusPainted(false);
+
+        frame.add(patientButton);
+
+        patientButton.addActionListener(e -> {
+
+            JTextField idField = new JTextField();
+            JTextField nameField = new JTextField();
+            JTextField ageField = new JTextField();
+            JTextField genderField = new JTextField();
+            JTextField phoneField = new JTextField();
+            JTextField addressField = new JTextField();
+            JTextField bloodField = new JTextField();
+            JTextField diseaseField = new JTextField();
+
+            JPanel panel = new JPanel(new GridLayout(8, 2, 5, 5));
+
+            panel.add(new JLabel("Patient ID:"));
+            panel.add(idField);
+
+            panel.add(new JLabel("Patient Name:"));
+            panel.add(nameField);
+
+            panel.add(new JLabel("Age:"));
+            panel.add(ageField);
+
+            panel.add(new JLabel("Gender:"));
+            panel.add(genderField);
+
+            panel.add(new JLabel("Phone:"));
+            panel.add(phoneField);
+
+            panel.add(new JLabel("Address:"));
+            panel.add(addressField);
+
+            panel.add(new JLabel("Blood Group:"));
+            panel.add(bloodField);
+
+            panel.add(new JLabel("Disease:"));
+            panel.add(diseaseField);
+
+            int result = JOptionPane.showConfirmDialog(
+                    frame, panel, "Patient Registration",
+                    JOptionPane.OK_CANCEL_OPTION
+            );
+
+            if (result == JOptionPane.OK_OPTION) {
+
+                try {
+                    String id = idField.getText();
+                    String name = nameField.getText();
+                    int age = Integer.parseInt(ageField.getText());
+                    String gender = genderField.getText();
+                    String phone = phoneField.getText();
+                    String address = addressField.getText();
+                    String blood = bloodField.getText();
+                    String disease = diseaseField.getText();
+
+                    if (id.isEmpty() || name.isEmpty() || gender.isEmpty()
+                            || phone.isEmpty() || address.isEmpty()
+                            || blood.isEmpty() || disease.isEmpty() || age <= 0) {
+
+                        JOptionPane.showMessageDialog(frame,
+                                "Please enter valid information.");
+                        return;
+                    }
+
+                    Patient patient = new Patient(
+                            id, name, age, gender, phone,
+                            address, blood, disease
+                    );
+
+                    patients.add(patient);
+
+                    JOptionPane.showMessageDialog(frame,
+                            "Patient registered successfully!");
+
+                } catch (NumberFormatException ex) {
+                    JOptionPane.showMessageDialog(frame,
+                            "Please enter a valid age.");
+                }
+            }
+        });
+
+        JButton viewPatientsButton = new JButton("View Patients");
+
+        viewPatientsButton.setBounds(490, 80, 180, 35);
+        viewPatientsButton.setFont(new Font("Arial", Font.BOLD, 15));
+        viewPatientsButton.setBackground(new Color(40, 90, 160));
+        viewPatientsButton.setForeground(Color.WHITE);
+        viewPatientsButton.setFocusPainted(false);
+
+        frame.add(viewPatientsButton);
+
+        viewPatientsButton.addActionListener(e -> {
+
+            if (patients.isEmpty()) {
+                JOptionPane.showMessageDialog(frame,
+                        "No patients registered yet.");
+                return;
+            }
+
+            StringBuilder details = new StringBuilder();
+
+            for (Patient p : patients) {
+
+                details.append("Patient ID: ").append(p.getPatientID()).append("\n");
+                details.append("Name: ").append(p.getName()).append("\n");
+                details.append("Age: ").append(p.getAge()).append("\n");
+                details.append("Gender: ").append(p.getGender()).append("\n");
+                details.append("Phone: ").append(p.getPhone()).append("\n");
+                details.append("Address: ").append(p.getAddress()).append("\n");
+                details.append("Blood Group: ").append(p.getBloodGroup()).append("\n");
+                details.append("Disease: ").append(p.getDisease()).append("\n");
+                details.append("----------------------------\n");
+            }
+
+            JTextArea textArea = new JTextArea(details.toString());
+            textArea.setEditable(false);
+            textArea.setFont(new Font("Arial", Font.PLAIN, 14));
+
+            JScrollPane scrollPane = new JScrollPane(textArea);
+            scrollPane.setPreferredSize(new Dimension(400, 350));
+
+            JOptionPane.showMessageDialog(frame, scrollPane,
+                    "Patient Records", JOptionPane.INFORMATION_MESSAGE);
+        });
+
+
 
         frame.setSize(800, 600);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -18,7 +155,7 @@ public class SmartExpenseTracker {
         frame.getContentPane().setBackground(new Color(240, 244, 250));
         frame.setLocationRelativeTo(null);
 
-        JLabel heading = new JLabel("Smart Expense & Budget Tracker");
+        JLabel heading = new JLabel("MediCare Hospital Management");
         heading.setBounds(150, 30, 500, 50);
         heading.setFont(new Font("Arial", Font.BOLD, 28));
         heading.setForeground(new Color(25, 45, 85));
@@ -45,8 +182,6 @@ public class SmartExpenseTracker {
         JTextField budgetField = new JTextField();
         budgetField.setBounds(270, 120, 200, 30);
         frame.add(budgetField);
-        budgetField.setFont(new Font("Arial", Font.PLAIN, 15));
-        budgetField.setBorder(BorderFactory.createLineBorder(new Color(180, 190, 210)));
 
         JLabel expenseLabel = new JLabel("Expense Name:");
         expenseLabel.setBounds(100, 180, 150, 30);
@@ -56,8 +191,7 @@ public class SmartExpenseTracker {
         JTextField expenseField = new JTextField();
         expenseField.setBounds(270, 180, 200, 30);
         frame.add(expenseField);
-        expenseField.setFont(new Font("Arial", Font.PLAIN, 15));
-        expenseField.setBorder(BorderFactory.createLineBorder(new Color(180, 190, 210)));
+
 
         JLabel amountLabel = new JLabel("Amount:");
         amountLabel.setBounds(100, 240, 150, 30);
@@ -67,19 +201,27 @@ public class SmartExpenseTracker {
         JTextField amountField = new JTextField();
         amountField.setBounds(270, 240, 200, 30);
         frame.add(amountField);
-        amountField.setFont(new Font("Arial", Font.PLAIN, 15));
-        amountField.setBorder(BorderFactory.createLineBorder(new Color(180, 190, 210)));
+
 
         JLabel categoryLabel = new JLabel("Category:");
         categoryLabel.setBounds(100, 300, 150, 30);
         categoryLabel.setFont(new Font("Arial", Font.BOLD, 16));
         frame.add(categoryLabel);
 
-        JTextField categoryField = new JTextField();
+        String[] categories = {
+                "Medicine",
+                "Doctor Fee",
+                "Medical Test",
+                "Room Charge",
+                "Other"
+        };
+
+        JComboBox<String> categoryField = new JComboBox<>(categories);
         categoryField.setBounds(270, 300, 200, 30);
-        frame.add(categoryField);
         categoryField.setFont(new Font("Arial", Font.PLAIN, 15));
-        categoryField.setBorder(BorderFactory.createLineBorder(new Color(180, 190, 210)));
+        frame.add(categoryField);
+
+
 
         JLabel dateLabel = new JLabel("Date:");
         dateLabel.setBounds(100, 360, 150, 30);
@@ -89,8 +231,7 @@ public class SmartExpenseTracker {
         JTextField dateField = new JTextField();
         dateField.setBounds(270, 360, 200, 30);
         frame.add(dateField);
-        dateField.setFont(new Font("Arial", Font.PLAIN, 15));
-        dateField.setBorder(BorderFactory.createLineBorder(new Color(180, 190, 210)));
+
 
         JButton addButton = new JButton("Add Expense");
         addButton.setBounds(270, 421, 200, 45);
@@ -105,7 +246,7 @@ public class SmartExpenseTracker {
 
             String name = expenseField.getText();
             String amountText = amountField.getText();
-            String category = categoryField.getText();
+            String category = (String) categoryField.getSelectedItem();
             String date = dateField.getText();
             String budgetText = budgetField.getText();
 
@@ -148,7 +289,7 @@ public class SmartExpenseTracker {
 
                 expenseField.setText("");
                 amountField.setText("");
-                categoryField.setText("");
+                categoryField.setSelectedIndex(0);
                 dateField.setText("");
 
             } catch (NumberFormatException ex) {
@@ -234,5 +375,63 @@ class Budget {
 
     public void displayBudget() {
         System.out.println("Monthly Budget: " + monthlyBudget);
+    }
+}
+
+class Patient {
+
+    private String patientID;
+    private String name;
+    private int age;
+    private String gender;
+    private String phone;
+    private String address;
+    private String bloodGroup;
+    private String disease;
+
+    public Patient(String patientID, String name, int age,
+                   String gender, String phone, String address,
+                   String bloodGroup, String disease) {
+
+        this.patientID = patientID;
+        this.name = name;
+        this.age = age;
+        this.gender = gender;
+        this.phone = phone;
+        this.address = address;
+        this.bloodGroup = bloodGroup;
+        this.disease = disease;
+    }
+
+    public String getPatientID() {
+        return patientID;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public String getBloodGroup() {
+        return bloodGroup;
+    }
+
+    public String getDisease() {
+        return disease;
     }
 }
